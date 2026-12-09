@@ -9,7 +9,7 @@
   },
   "api": {
     "playground": {
-      "display": "interactive"
+      "display": "none"
     },
     "examples": {
       "languages": ["curl", "python", "javascript"]
