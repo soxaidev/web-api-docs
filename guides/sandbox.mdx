@@ -70,7 +70,7 @@ build as Production. Use them in Production.
 
 ## Rate limits
 
-Sandbox credentials allow up to **10 requests per minute** and **300 requests per day**. When the API returns `429 Too Many Requests`, wait for the period indicated by `Retry-After` before retrying. See [Rate limits](/guides/rate-limits) for retry guidance.
+Sandbox requests are limited per account per day: **10 requests per day** for a standard user and **100 per day** for an organization or company administrator. The allowance resets at 00:00 UTC and is counted separately from Production. When the API returns `429 Too Many Requests`, wait for the period indicated by `Retry-After` before retrying. See [Rate limits](/guides/rate-limits) for details.
 
 ## Move to Production
 
