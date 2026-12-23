@@ -68,7 +68,7 @@ A retired key stops authenticating immediately, so move an integration onto its 
 | --- | --- |
 | Key lifetime | 30 days from issue |
 | Keys per email address | 2 active at a time |
-| Rate limit | 10 requests per minute, 300 per day |
+| Rate limit | 10 requests per day per account (100 for administrators), reset at 00:00 UTC |
 
 <Warning>
   Treat a Sandbox key as a secret even though the data behind it is test data. Do not put it in browser code, source control, logs, support tickets, or email.
