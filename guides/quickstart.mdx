@@ -33,14 +33,24 @@ curl --request GET \
 
 Keep requests within the limits below and divide larger exports into multiple requests.
 
+<Warning>
+  **Changes on February 1, 2027 (Production)**
+
+  - Each request for one user's data will be limited to 31 days, in both v1 and v2. Longer ranges will return `400`.
+  - `GET /api/RawData/{query_uid}` will no longer be generally available and will return `403`.
+  - The number of requests per day will be limited to 25 for standard accounts and 100 for organization and company administrators.
+
+  Please use the v2 endpoints and keep each request within 31 days now.
+</Warning>
+
 | Request | Maximum | Recommendation |
 | --- | --- | --- |
-| One user's v2 data | 366 days | Split longer periods into requests of no more than 366 days. |
+| One user's v2 data | 31 days (recommended) | Split longer periods into requests of no more than 31 days. |
 | Organization or company v2 data | 31 days | Split date ranges into monthly requests. |
 | `uid_list` | 100 users | Send multiple requests for larger user sets. |
 | `page` | 100 users per page | Used only when `uid_list` is omitted. Start at zero and increment it for each additional page. |
 
-The v1 single-user data endpoints do not currently enforce a date-range maximum. Still divide large v1 exports into manageable periods to avoid long-running requests.
+For the v1 single-user data endpoints, also keep each request within 31 days to avoid long-running requests.
 
 For organization-wide JSON requests, pagination is based on users, not measurement records. A successful result for at most 100 eligible users is an array. With more users, it is an object containing `data` and `pagination`. The metadata contains `total_users`, `total_pages`, `current_page` (zero-based), and `page_size` (100 users). Request the next page while `pagination.current_page + 1 < pagination.total_pages`. A user can contribute many records or none, so neither the record count nor an empty data result determines the last page.
 

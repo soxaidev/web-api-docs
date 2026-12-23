@@ -3,6 +3,16 @@ title: "Rate limits"
 description: "Understand the SOXAI API request limits and build clients that handle them."
 ---
 
+<Warning>
+  **Changes on February 1, 2027 (Production)**
+
+  - Each account will have one daily limit: 25 requests for standard accounts, and 100 requests for organization and company administrators.
+  - The limit will reset every day at 00:00 UTC (09:00 JST).
+  - The headers ending in `-Day` will be removed. `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` will describe the daily limit instead of the per-minute limit.
+
+  To reduce the number of requests, fetch up to 31 days in one request. Organization and company administrators can also use `GET /api/v2/DailyInfoDataForOrg` to get daily data for up to 100 users at once.
+</Warning>
+
 Every request is counted against two limits at the same time: a per-minute limit and a per-day limit. A request is rejected with `429 Too Many Requests` when either limit is exhausted.
 
 | Environment | Per minute | Per day |
